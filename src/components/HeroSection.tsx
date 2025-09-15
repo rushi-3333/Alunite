@@ -1,17 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Sparkles, Brain, Zap } from "lucide-react";
 import heroImage from "@/assets/hero-alumni.jpg";
-
 const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+  return <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0">
-        <img 
-          src={heroImage} 
-          alt="Alumni community celebration" 
-          className="w-full h-full object-cover"
-        />
+        <img src={heroImage} alt="Alumni community celebration" className="w-full h-full object-cover" />
         <div className="absolute inset-0 hero-gradient opacity-90"></div>
         <div className="absolute inset-0 hero-glow opacity-50 ai-float"></div>
       </div>
@@ -47,21 +41,12 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
-            <Button 
-              variant="hero" 
-              size="lg" 
-              className="px-12 py-6 text-lg font-semibold hover-lift shadow-glow ai-pulse"
-            >
+            <Button variant="hero" size="lg" className="px-12 py-6 text-lg font-semibold hover-lift shadow-glow ai-pulse">
               <GraduationCap className="w-6 h-6 mr-2" />
               Get Started Today
             </Button>
-            <Button 
-              variant="glass" 
-              size="lg" 
-              className="px-8 py-6 text-lg hover-glow transition-ai"
-            >
-              Watch Demo
-            </Button>
+            <Button variant="glass" size="lg" className="px-8 py-6 text-lg hover-glow transition-ai">Demo
+          </Button>
           </div>
 
           {/* Stats */}
@@ -81,8 +66,6 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default HeroSection;
