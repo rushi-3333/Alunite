@@ -26,8 +26,8 @@ All colors MUST be HSL.
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 45 93% 58%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 158 64% 52%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -36,19 +36,39 @@ All colors MUST be HSL.
     --input: 214.3 31.8% 91.4%;
     --ring: 213 93% 58%;
 
-    /* Alumni Platform Design Tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(213 93% 58%) 0%, hsl(213 93% 68%) 50%, hsl(220 93% 78%) 100%);
-    --card-gradient: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
-    --feature-gradient: linear-gradient(135deg, hsl(213 93% 58% / 0.05) 0%, hsl(213 93% 58% / 0.1) 100%);
+    /* Next-Gen AI Alumni Platform Design Tokens */
+    --teal: 178 78% 57%;
+    --teal-light: 178 78% 67%;
+    --emerald: 158 64% 52%;
+    --emerald-light: 158 64% 62%;
+    --purple: 262 52% 47%;
+    --purple-light: 262 52% 57%;
+    --ocean: 199 89% 48%;
+    --ocean-light: 199 89% 58%;
     
-    /* Professional shadows */
+    /* Advanced Gradients */
+    --hero-gradient: linear-gradient(135deg, hsl(213 93% 58%) 0%, hsl(178 78% 57%) 35%, hsl(158 64% 52%) 70%, hsl(262 52% 47%) 100%);
+    --hero-glow: linear-gradient(135deg, hsl(213 93% 58% / 0.8) 0%, hsl(178 78% 57% / 0.6) 50%, hsl(158 64% 52% / 0.4) 100%);
+    --card-gradient: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(210 40% 98.5%) 100%);
+    --feature-gradient: linear-gradient(135deg, hsl(213 93% 58% / 0.05) 0%, hsl(178 78% 57% / 0.08) 50%, hsl(158 64% 52% / 0.1) 100%);
+    --ai-gradient: linear-gradient(90deg, hsl(262 52% 47%) 0%, hsl(213 93% 58%) 50%, hsl(178 78% 57%) 100%);
+    --ocean-gradient: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(178 78% 57%) 50%, hsl(158 64% 52%) 100%);
+    --success-gradient: linear-gradient(135deg, hsl(142 76% 36%) 0%, hsl(158 64% 52%) 100%);
+    --warning-gradient: linear-gradient(135deg, hsl(45 93% 47%) 0%, hsl(31 81% 56%) 100%);
+    
+    /* Enhanced Shadows with Color */
     --shadow-soft: 0 1px 3px 0 hsl(213 93% 58% / 0.1), 0 1px 2px -1px hsl(213 93% 58% / 0.1);
     --shadow-medium: 0 4px 6px -1px hsl(213 93% 58% / 0.1), 0 2px 4px -2px hsl(213 93% 58% / 0.1);
-    --shadow-large: 0 10px 15px -3px hsl(213 93% 58% / 0.1), 0 4px 6px -4px hsl(213 93% 58% / 0.1);
+    --shadow-large: 0 10px 15px -3px hsl(213 93% 58% / 0.15), 0 4px 6px -4px hsl(213 93% 58% / 0.1);
+    --shadow-glow: 0 0 20px hsl(213 93% 58% / 0.3), 0 0 40px hsl(178 78% 57% / 0.2);
+    --shadow-ai: 0 8px 32px hsl(262 52% 47% / 0.15);
+    --shadow-ocean: 0 8px 32px hsl(199 89% 48% / 0.15);
     
-    /* Animation curves */
+    /* Advanced Animation Curves */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-ai: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 
     --radius: 0.5rem;
 
@@ -88,7 +108,7 @@ All colors MUST be HSL.
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 45 93% 68%;
+    --accent: 158 64% 62%;
     --accent-foreground: 222.2 47.4% 11.2%;
 
     --destructive: 0 62.8% 30.6%;
@@ -98,10 +118,24 @@ All colors MUST be HSL.
     --input: 217.2 32.6% 17.5%;
     --ring: 213 93% 68%;
     
-    /* Dark mode design tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(213 93% 48%) 0%, hsl(213 93% 58%) 50%, hsl(220 93% 68%) 100%);
+    /* Dark mode enhanced design tokens */
+    --teal: 178 78% 67%;
+    --teal-light: 178 78% 77%;
+    --emerald: 158 64% 62%;
+    --emerald-light: 158 64% 72%;
+    --purple: 262 52% 57%;
+    --purple-light: 262 52% 67%;
+    --ocean: 199 89% 58%;
+    --ocean-light: 199 89% 68%;
+    
+    --hero-gradient: linear-gradient(135deg, hsl(213 93% 48%) 0%, hsl(178 78% 57%) 35%, hsl(158 64% 52%) 70%, hsl(262 52% 47%) 100%);
+    --hero-glow: linear-gradient(135deg, hsl(213 93% 48% / 0.9) 0%, hsl(178 78% 57% / 0.7) 50%, hsl(158 64% 52% / 0.5) 100%);
     --card-gradient: linear-gradient(135deg, hsl(222.2 84% 4.9%) 0%, hsl(217.2 32.6% 17.5%) 100%);
-    --feature-gradient: linear-gradient(135deg, hsl(213 93% 48% / 0.1) 0%, hsl(213 93% 48% / 0.2) 100%);
+    --feature-gradient: linear-gradient(135deg, hsl(213 93% 48% / 0.1) 0%, hsl(178 78% 57% / 0.12) 50%, hsl(158 64% 52% / 0.15) 100%);
+    --ai-gradient: linear-gradient(90deg, hsl(262 52% 57%) 0%, hsl(213 93% 68%) 50%, hsl(178 78% 67%) 100%);
+    --ocean-gradient: linear-gradient(135deg, hsl(199 89% 58%) 0%, hsl(178 78% 67%) 50%, hsl(158 64% 62%) 100%);
+    --success-gradient: linear-gradient(135deg, hsl(142 76% 46%) 0%, hsl(158 64% 62%) 100%);
+    --warning-gradient: linear-gradient(135deg, hsl(45 93% 57%) 0%, hsl(31 81% 66%) 100%);
     
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -125,9 +159,13 @@ All colors MUST be HSL.
 }
 
 @layer components {
-  /* Hero Components */
+  /* Advanced Gradient Components */
   .hero-gradient {
     background: var(--hero-gradient);
+  }
+  
+  .hero-glow {
+    background: var(--hero-glow);
   }
   
   .card-gradient {
@@ -137,8 +175,24 @@ All colors MUST be HSL.
   .feature-gradient {
     background: var(--feature-gradient);
   }
+  
+  .ai-gradient {
+    background: var(--ai-gradient);
+  }
+  
+  .ocean-gradient {
+    background: var(--ocean-gradient);
+  }
+  
+  .success-gradient {
+    background: var(--success-gradient);
+  }
+  
+  .warning-gradient {
+    background: var(--warning-gradient);
+  }
 
-  /* Professional Shadows */
+  /* Enhanced Shadows */
   .shadow-soft {
     box-shadow: var(--shadow-soft);
   }
@@ -150,8 +204,20 @@ All colors MUST be HSL.
   .shadow-large {
     box-shadow: var(--shadow-large);
   }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-ai {
+    box-shadow: var(--shadow-ai);
+  }
+  
+  .shadow-ocean {
+    box-shadow: var(--shadow-ocean);
+  }
 
-  /* Smooth Transitions */
+  /* Advanced Transitions */
   .transition-smooth {
     transition: var(--transition-smooth);
   }
@@ -159,18 +225,210 @@ All colors MUST be HSL.
   .transition-spring {
     transition: var(--transition-spring);
   }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+  
+  .transition-ai {
+    transition: var(--transition-ai);
+  }
 
-  /* Hover Effects */
+  /* Interactive Effects */
   .hover-lift {
-    @apply transition-smooth;
+    @apply transition-spring;
   }
   
   .hover-lift:hover {
-    @apply -translate-y-1 shadow-medium;
+    @apply -translate-y-2 shadow-glow scale-105;
+  }
+  
+  .hover-glow {
+    @apply transition-ai;
+  }
+  
+  .hover-glow:hover {
+    @apply shadow-glow;
+  }
+  
+  .hover-float {
+    @apply transition-smooth;
+  }
+  
+  .hover-float:hover {
+    @apply -translate-y-1 rotate-1;
   }
 
-  /* Glass Effect */
+  /* Glass Effects */
   .glass {
     @apply bg-white/10 backdrop-blur-sm border border-white/20;
+  }
+  
+  .glass-strong {
+    @apply bg-white/15 backdrop-blur-md border border-white/30;
+  }
+  
+  .glass-ai {
+    @apply bg-gradient-to-br from-white/10 to-purple-500/10 backdrop-blur-md border border-purple-300/20;
+  }
+  
+  .glass-ocean {
+    @apply bg-gradient-to-br from-white/10 to-blue-500/10 backdrop-blur-md border border-blue-300/20;
+  }
+
+  /* Gamification Elements */
+  .badge-glow {
+    @apply relative;
+  }
+  
+  .badge-glow::before {
+    @apply content-[""] absolute inset-0 rounded-full blur-sm opacity-75;
+    background: inherit;
+    z-index: -1;
+  }
+  
+  .progress-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .progress-glow::after {
+    @apply content-[""] absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    transform: translateX(-100%);
+    animation: shimmer 2s infinite;
+  }
+  
+  /* AI-Powered Elements */
+  .ai-pulse {
+    animation: ai-pulse 3s ease-in-out infinite;
+  }
+  
+  .ai-float {
+    animation: ai-float 6s ease-in-out infinite;
+  }
+  
+  .search-highlight {
+    @apply bg-gradient-to-r from-yellow-200/50 to-orange-200/50 px-1 rounded;
+  }
+
+  /* Ocean Theme Elements */
+  .wave-animation {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .wave-animation::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: wave 3s infinite linear;
+  }
+  
+  .ripple-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ripple-effect::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    animation: ripple 2s infinite;
+  }
+
+  /* Status Indicators */
+  .status-online {
+    @apply relative bg-green-500;
+  }
+  
+  .status-online::after {
+    @apply content-[""] absolute inset-0 rounded-full bg-green-500;
+    animation: pulse-green 2s infinite;
+  }
+  
+  .status-busy {
+    @apply bg-red-500;
+  }
+  
+  .status-away {
+    @apply bg-yellow-500;
+  }
+}
+
+/* Advanced Keyframes */
+@keyframes ai-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 0 0 hsl(262 52% 47% / 0.4);
+  }
+  50% { 
+    transform: scale(1.02);
+    box-shadow: 0 0 20px 10px hsl(262 52% 47% / 0.1);
+  }
+}
+
+@keyframes ai-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(5px) rotate(-1deg); }
+}
+
+@keyframes wave {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-green {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes glow-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Animation Controls */
+@media (prefers-reduced-motion: reduce) {
+  .ai-pulse,
+  .ai-float,
+  .wave-animation::before,
+  .ripple-effect::after,
+  .progress-glow::after,
+  .status-online::after {
+    animation: none !important;
   }
 }
