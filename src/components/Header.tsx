@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -30,11 +31,11 @@ const Header = () => {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button variant="glass" size="sm">
-              Login
+            <Button variant="glass" size="sm" asChild>
+              <Link to="/login">Login</Link>
             </Button>
-            <Button variant="secondary" size="sm">
-              Sign Up
+            <Button variant="secondary" size="sm" asChild>
+              <Link to="/signup">Sign Up</Link>
             </Button>
           </div>
 
@@ -63,11 +64,11 @@ const Header = () => {
                 Contact
               </a>
               <div className="flex flex-col space-y-2 pt-4">
-                <Button variant="glass" size="sm">
-                  Login
+                <Button variant="glass" size="sm" asChild>
+                  <Link to="/login">Login</Link>
                 </Button>
-                <Button variant="secondary" size="sm">
-                  Sign Up
+                <Button variant="secondary" size="sm" asChild>
+                  <Link to="/signup">Sign Up</Link>
                 </Button>
               </div>
             </nav>
