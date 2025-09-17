@@ -5,6 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Users, Search, Zap, Shield, BookOpen, Network, MessageSquare, TrendingUp } from 'lucide-react'
 import FeatureGrid from '@/components/FeatureGrid'
+import RoleCards from '@/components/RoleCards'
+import AluminiconutSection from '@/components/AluminiconutSection'
+import TestimonialSection from '@/components/TestimonialSection'
+import AboutSection from '@/components/AboutSection'
 
 const Dashboard = () => {
   const { user, signOut } = useAuth()
@@ -183,6 +187,12 @@ const Dashboard = () => {
 
         {/* Feature Grid */}
         <FeatureGrid />
+        
+        {/* Moved content from home page */}
+        <RoleCards />
+        <AluminiconutSection />
+        <TestimonialSection />
+        <AboutSection />
       </div>
     </div>
   )
