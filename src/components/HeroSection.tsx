@@ -45,8 +45,9 @@ const HeroSection = () => {
               <GraduationCap className="w-6 h-6 mr-2" />
               Get Started Today
             </Button>
-            <Button variant="glass" size="lg" className="px-8 py-6 text-lg hover-glow transition-ai">Demo
-          </Button>
+            <Button variant="glass" size="lg" className="px-8 py-6 text-lg hover-glow transition-ai">
+              Demo
+            </Button>
           </div>
 
           {/* Stats */}
