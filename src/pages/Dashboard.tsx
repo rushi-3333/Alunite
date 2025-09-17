@@ -1,5 +1,6 @@
 import React from 'react'
 import { useAuth } from '@/contexts/AuthContext'
+import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -12,6 +13,7 @@ import AboutSection from '@/components/AboutSection'
 
 const Dashboard = () => {
   const { user, signOut } = useAuth()
+  const navigate = useNavigate()
 
   const handleSignOut = async () => {
     try {
@@ -84,7 +86,10 @@ const Dashboard = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/alumni-search')}
+            >
               <CardHeader>
                 <Search className="w-8 h-8 text-primary mb-2" />
                 <CardTitle>AI-Powered Search</CardTitle>
@@ -93,6 +98,9 @@ const Dashboard = () => {
                 <p className="text-muted-foreground">
                   Find alumni using natural language queries. Search by interests, companies, skills, or life experiences.
                 </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Start Searching
+                </Button>
               </CardContent>
             </Card>
 
