@@ -53,6 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       email,
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/dashboard`,
         data: {
           first_name: userData.firstName,
           last_name: userData.lastName,
@@ -68,23 +69,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         variant: "destructive",
       })
       throw error
-    }
-
-    // Create profile record
-    if (data.user) {
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .insert({
-          id: data.user.id,
-          email: data.user.email!,
-          first_name: userData.firstName,
-          last_name: userData.lastName,
-          role: userData.role,
-        })
-
-      if (profileError) {
-        console.error('Error creating profile:', profileError)
-      }
     }
 
     toast({
