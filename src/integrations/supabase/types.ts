@@ -14,35 +14,266 @@ export type Database = {
   }
   public: {
     Tables: {
-      profiles: {
+      achievements: {
+        Row: {
+          category: string | null
+          created_at: string
+          date_achieved: string | null
+          description: string | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          date_achieved?: string | null
+          description?: string | null
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          date_achieved?: string | null
+          description?: string | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "achievements_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
         Row: {
           created_at: string
-          email: string
-          first_name: string | null
+          created_by: string
+          description: string | null
+          event_date: string | null
+          event_type: string | null
           id: string
-          last_name: string | null
-          role: string | null
+          is_active: boolean | null
+          is_virtual: boolean | null
+          location: string | null
+          max_participants: number | null
+          meeting_link: string | null
+          title: string
           updated_at: string
         }
         Insert: {
           created_at?: string
-          email: string
-          first_name?: string | null
-          id: string
-          last_name?: string | null
-          role?: string | null
+          created_by: string
+          description?: string | null
+          event_date?: string | null
+          event_type?: string | null
+          id?: string
+          is_active?: boolean | null
+          is_virtual?: boolean | null
+          location?: string | null
+          max_participants?: number | null
+          meeting_link?: string | null
+          title: string
           updated_at?: string
         }
         Update: {
           created_at?: string
-          email?: string
-          first_name?: string | null
+          created_by?: string
+          description?: string | null
+          event_date?: string | null
+          event_type?: string | null
           id?: string
+          is_active?: boolean | null
+          is_virtual?: boolean | null
+          location?: string | null
+          max_participants?: number | null
+          meeting_link?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          application_deadline: string | null
+          company_name: string
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean | null
+          job_type: string | null
+          location: string | null
+          posted_by: string
+          requirements: string | null
+          salary_range: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          application_deadline?: string | null
+          company_name: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          job_type?: string | null
+          location?: string | null
+          posted_by: string
+          requirements?: string | null
+          salary_range?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          application_deadline?: string | null
+          company_name?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          job_type?: string | null
+          location?: string | null
+          posted_by?: string
+          requirements?: string | null
+          salary_range?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jobs_posted_by_fkey"
+            columns: ["posted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          current_company: string | null
+          department: string | null
+          email: string
+          facebook_link: string | null
+          first_name: string | null
+          graduation_year: number | null
+          id: string
+          instagram_link: string | null
+          job_role: string | null
+          last_name: string | null
+          phone: string | null
+          profile_last_updated: string | null
+          role: string | null
+          twitter_link: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          current_company?: string | null
+          department?: string | null
+          email: string
+          facebook_link?: string | null
+          first_name?: string | null
+          graduation_year?: number | null
+          id: string
+          instagram_link?: string | null
+          job_role?: string | null
           last_name?: string | null
+          phone?: string | null
+          profile_last_updated?: string | null
           role?: string | null
+          twitter_link?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          current_company?: string | null
+          department?: string | null
+          email?: string
+          facebook_link?: string | null
+          first_name?: string | null
+          graduation_year?: number | null
+          id?: string
+          instagram_link?: string | null
+          job_role?: string | null
+          last_name?: string | null
+          phone?: string | null
+          profile_last_updated?: string | null
+          role?: string | null
+          twitter_link?: string | null
           updated_at?: string
         }
         Relationships: []
+      }
+      user_connections: {
+        Row: {
+          created_at: string
+          id: string
+          message: string | null
+          recipient_id: string
+          requester_id: string
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message?: string | null
+          recipient_id: string
+          requester_id: string
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string | null
+          recipient_id?: string
+          requester_id?: string
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_connections_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_connections_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

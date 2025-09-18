@@ -12,6 +12,15 @@ import RoleBasedDashboard from "./components/RoleBasedDashboard";
 import AlumniSearch from "./pages/AlumniSearch";
 import NotFound from "./pages/NotFound";
 
+// Admin pages
+import AdminProfile from "./pages/admin/AdminProfile";
+import UserManagement from "./pages/admin/UserManagement";
+import EventManagement from "./pages/admin/EventManagement";
+
+// Alumni pages
+import AlumniProfile from "./pages/alumni/AlumniProfile";
+import PostJob from "./pages/alumni/PostJob";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -41,6 +50,51 @@ const App = () => (
                 </ProtectedRoute>
               } 
             />
+            
+            {/* Admin Routes */}
+            <Route 
+              path="/admin/profile" 
+              element={
+                <ProtectedRoute>
+                  <AdminProfile />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/users" 
+              element={
+                <ProtectedRoute>
+                  <UserManagement />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/events" 
+              element={
+                <ProtectedRoute>
+                  <EventManagement />
+                </ProtectedRoute>
+              } 
+            />
+            
+            {/* Alumni Routes */}
+            <Route 
+              path="/alumni/profile" 
+              element={
+                <ProtectedRoute>
+                  <AlumniProfile />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/alumni/jobs" 
+              element={
+                <ProtectedRoute>
+                  <PostJob />
+                </ProtectedRoute>
+              } 
+            />
+            
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
