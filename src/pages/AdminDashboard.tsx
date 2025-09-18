@@ -1,0 +1,234 @@
+import React from 'react'
+import { useAuth } from '@/contexts/AuthContext'
+import { useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Shield, Users, BarChart3, Settings, Database, UserCheck, FileText, AlertTriangle } from 'lucide-react'
+
+const AdminDashboard = () => {
+  const { user, signOut } = useAuth()
+  const navigate = useNavigate()
+
+  const handleSignOut = async () => {
+    try {
+      await signOut()
+    } catch (error) {
+      console.error('Error signing out:', error)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-secondary/10">
+      {/* Header */}
+      <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Admin Dashboard
+              </h1>
+              <p className="text-muted-foreground">Welcome, {user?.user_metadata?.first_name || user?.email}</p>
+            </div>
+            <Button onClick={handleSignOut} variant="outline">
+              Sign Out
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-4 py-8">
+        {/* Admin Profile Card */}
+        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-primary/20">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Shield className="w-5 h-5 text-primary" />
+              Administrator Profile
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+                <Shield className="w-8 h-8 text-primary-foreground" />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">
+                  {user?.user_metadata?.first_name} {user?.user_metadata?.last_name}
+                </h3>
+                <p className="text-muted-foreground">{user?.email}</p>
+                <Badge variant="secondary" className="mt-2">
+                  <Shield className="w-3 h-3 mr-1" />
+                  Administrator
+                </Badge>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* System Overview */}
+        <section className="mb-12">
+          <div className="text-center mb-8">
+            <Badge variant="secondary" className="mb-4">System Management</Badge>
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Platform Overview
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Monitor system health, manage users, and oversee platform operations.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <Users className="w-8 h-8 text-primary" />
+                  <Badge variant="outline">1,234</Badge>
+                </div>
+                <CardTitle className="text-lg">Total Users</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Active users across all roles
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <UserCheck className="w-8 h-8 text-blue-500" />
+                  <Badge variant="outline">856</Badge>
+                </div>
+                <CardTitle className="text-lg">Students</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Registered student accounts
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <FileText className="w-8 h-8 text-green-500" />
+                  <Badge variant="outline">342</Badge>
+                </div>
+                <CardTitle className="text-lg">Faculty</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Active faculty members
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <AlertTriangle className="w-8 h-8 text-orange-500" />
+                  <Badge variant="outline">12</Badge>
+                </div>
+                <CardTitle className="text-lg">Pending</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Awaiting approval
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Admin Tools */}
+        <section className="mb-12">
+          <div className="text-center mb-8">
+            <Badge variant="outline" className="mb-4">Administrative Tools</Badge>
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+              Management Center
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer">
+              <CardHeader>
+                <Users className="w-8 h-8 text-primary mb-2" />
+                <CardTitle>User Management</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Manage user accounts, roles, and permissions across the platform.
+                </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Manage Users
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <BarChart3 className="w-8 h-8 text-blue-500 mb-2" />
+                <CardTitle>Analytics</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  View detailed analytics and usage statistics for the platform.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <Settings className="w-8 h-8 text-green-500 mb-2" />
+                <CardTitle>System Settings</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Configure system-wide settings and platform preferences.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <Database className="w-8 h-8 text-purple-500 mb-2" />
+                <CardTitle>Data Management</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Manage database operations, backups, and data integrity.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <Shield className="w-8 h-8 text-yellow-500 mb-2" />
+                <CardTitle>Security</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Monitor security events and manage access controls.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <FileText className="w-8 h-8 text-orange-500 mb-2" />
+                <CardTitle>Reports</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Generate and export comprehensive system reports.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+      </div>
+    </div>
+  )
+}
+
+export default AdminDashboard
