@@ -30,9 +30,25 @@ const StudentDashboard = () => {
               </h1>
               <p className="text-muted-foreground">Welcome back, {user?.user_metadata?.first_name || user?.email}</p>
             </div>
-            <Button onClick={handleSignOut} variant="outline">
-              Sign Out
-            </Button>
+            <div className="flex items-center gap-4">
+              <nav className="flex items-center gap-2">
+                <Button variant="ghost" size="sm" onClick={() => navigate('/students/search')}>
+                  <Search className="w-4 h-4 mr-2" />
+                  Search
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => navigate('/students/events')}>
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Events
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => navigate('/students/profile')}>
+                  <GraduationCap className="w-4 h-4 mr-2" />
+                  Profile
+                </Button>
+              </nav>
+              <Button onClick={handleSignOut} variant="outline">
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
       </header>

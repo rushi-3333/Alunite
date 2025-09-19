@@ -21,6 +21,11 @@ import EventManagement from "./pages/admin/EventManagement";
 import AlumniProfile from "./pages/alumni/AlumniProfile";
 import PostJob from "./pages/alumni/PostJob";
 
+// Student pages
+import StudentsSearch from "./pages/students/StudentsSearch";
+import StudentEvents from "./pages/students/StudentEvents";
+import StudentProfile from "./pages/students/StudentProfile";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -91,6 +96,32 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <PostJob />
+                </ProtectedRoute>
+              } 
+            />
+            
+            {/* Student Routes */}
+            <Route 
+              path="/students/search" 
+              element={
+                <ProtectedRoute>
+                  <StudentsSearch />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/students/events" 
+              element={
+                <ProtectedRoute>
+                  <StudentEvents />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/students/profile" 
+              element={
+                <ProtectedRoute>
+                  <StudentProfile />
                 </ProtectedRoute>
               } 
             />
