@@ -98,43 +98,55 @@ const StudentDashboard = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             <Card 
               className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
-              onClick={() => navigate('/alumni-search')}
+              onClick={() => navigate('/students/search')}
             >
               <CardHeader>
                 <Search className="w-8 h-8 text-primary mb-2" />
-                <CardTitle>Find Alumni</CardTitle>
+                <CardTitle>Search & Connect</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Connect with alumni in your field of interest for mentorship and career guidance.
+                  Search and connect with students, faculty, and alumni. View profiles and social links.
                 </p>
                 <Button className="mt-4 w-full" size="sm">
-                  Search Alumni
+                  Start Searching
                 </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/students/events')}
+            >
               <CardHeader>
-                <BookOpen className="w-8 h-8 text-blue-500 mb-2" />
-                <CardTitle>Study Groups</CardTitle>
+                <Calendar className="w-8 h-8 text-blue-500 mb-2" />
+                <CardTitle>Events & Jobs</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Join study groups and collaborate with peers on academic projects.
+                  Latest news, events, job postings, workshops, and internships from alumni and faculty.
                 </p>
+                <Button className="mt-4 w-full" size="sm" variant="outline">
+                  View Events
+                </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/students/profile')}
+            >
               <CardHeader>
-                <Calendar className="w-8 h-8 text-green-500 mb-2" />
-                <CardTitle>Campus Events</CardTitle>
+                <Users className="w-8 h-8 text-green-500 mb-2" />
+                <CardTitle>My Profile</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Discover upcoming campus events, workshops, and networking opportunities.
+                  Update your profile, add achievements, and manage your information with monthly reminders.
                 </p>
+                <Button className="mt-4 w-full" size="sm" variant="secondary">
+                  Manage Profile
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -150,50 +162,62 @@ const StudentDashboard = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/students/profile')}
+            >
               <CardHeader>
                 <Trophy className="w-8 h-8 text-yellow-500 mb-2" />
-                <CardTitle className="text-lg">GPA Tracker</CardTitle>
+                <CardTitle className="text-lg">Profile & Achievements</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Monitor your academic performance and set goals for improvement.
+                  Track your achievements and keep your profile updated monthly.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/students/search')}
+            >
               <CardHeader>
                 <Network className="w-8 h-8 text-purple-500 mb-2" />
                 <CardTitle className="text-lg">Networking</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Build professional connections with classmates and alumni.
+                  Build professional connections with classmates, faculty, and alumni.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/students/events')}
+            >
               <CardHeader>
                 <MessageSquare className="w-8 h-8 text-orange-500 mb-2" />
-                <CardTitle className="text-lg">Mentorship</CardTitle>
+                <CardTitle className="text-lg">Opportunities</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Get guidance from experienced alumni and faculty members.
+                  Discover jobs, internships, workshops, and mentorship programs.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card 
+              className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer"
+              onClick={() => navigate('/alumni-search')}
+            >
               <CardHeader>
                 <Users className="w-8 h-8 text-emerald-500 mb-2" />
-                <CardTitle className="text-lg">Career Center</CardTitle>
+                <CardTitle className="text-lg">Alumni Network</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Access career services, internships, and job opportunities.
+                  Access career services and connect with successful alumni.
                 </p>
               </CardContent>
             </Card>
