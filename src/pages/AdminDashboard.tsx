@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Shield, Users, BarChart3, Settings, Database, UserCheck, FileText, AlertTriangle } from 'lucide-react'
+import { Shield, Users, BarChart3, Settings, Database, UserCheck, FileText, AlertTriangle, GraduationCap, BookOpen, Calendar } from 'lucide-react'
 
 const AdminDashboard = () => {
   const { user, signOut } = useAuth()
@@ -30,9 +30,25 @@ const AdminDashboard = () => {
               </h1>
               <p className="text-muted-foreground">Welcome, {user?.user_metadata?.first_name || user?.email}</p>
             </div>
-            <Button onClick={handleSignOut} variant="outline">
-              Sign Out
-            </Button>
+            <div className="flex items-center gap-4">
+              <nav className="hidden md:flex items-center gap-2">
+                <Button variant="ghost" size="sm" onClick={() => navigate('/admin/profile')}>
+                  <Shield className="w-4 h-4 mr-2" />
+                  Profile
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => navigate('/admin/user-management')}>
+                  <Users className="w-4 h-4 mr-2" />
+                  User Management
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => navigate('/admin/event-management')}>
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Events
+                </Button>
+              </nav>
+              <Button onClick={handleSignOut} variant="outline">
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -150,14 +166,29 @@ const AdminDashboard = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/profile')}>
               <CardHeader>
-                <Users className="w-8 h-8 text-primary mb-2" />
+                <Shield className="w-8 h-8 text-primary mb-2" />
+                <CardTitle>Admin Profile</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Manage your admin profile, upload photo, add achievements.
+                </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Manage Profile
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/user-management')}>
+              <CardHeader>
+                <Users className="w-8 h-8 text-blue-500 mb-2" />
                 <CardTitle>User Management</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Manage user accounts, roles, and permissions across the platform.
+                  Search and manage all users - students, faculty, alumni, and admins.
                 </p>
                 <Button className="mt-4 w-full" size="sm">
                   Manage Users
@@ -165,63 +196,63 @@ const AdminDashboard = () => {
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/faculty-monitoring')}>
               <CardHeader>
-                <BarChart3 className="w-8 h-8 text-blue-500 mb-2" />
-                <CardTitle>Analytics</CardTitle>
+                <BookOpen className="w-8 h-8 text-green-500 mb-2" />
+                <CardTitle>Faculty Monitoring</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  View detailed analytics and usage statistics for the platform.
+                  Search, view, add/remove faculty members and connect with them.
                 </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Monitor Faculty
+                </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/alumni-monitoring')}>
               <CardHeader>
-                <Settings className="w-8 h-8 text-green-500 mb-2" />
-                <CardTitle>System Settings</CardTitle>
+                <GraduationCap className="w-8 h-8 text-purple-500 mb-2" />
+                <CardTitle>Alumni Monitoring</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Configure system-wide settings and platform preferences.
+                  Search and connect with alumni, view their profiles and achievements.
                 </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Monitor Alumni
+                </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/student-monitoring')}>
               <CardHeader>
-                <Database className="w-8 h-8 text-purple-500 mb-2" />
-                <CardTitle>Data Management</CardTitle>
+                <UserCheck className="w-8 h-8 text-yellow-500 mb-2" />
+                <CardTitle>Student Monitoring</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Manage database operations, backups, and data integrity.
+                  Search and manage current students, view profiles and connect.
                 </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Monitor Students
+                </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/event-management')}>
               <CardHeader>
-                <Shield className="w-8 h-8 text-yellow-500 mb-2" />
-                <CardTitle>Security</CardTitle>
+                <Calendar className="w-8 h-8 text-orange-500 mb-2" />
+                <CardTitle>Event Management</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Monitor security events and manage access controls.
+                  Manage events, news, updates, job postings and workshops.
                 </p>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
-              <CardHeader>
-                <FileText className="w-8 h-8 text-orange-500 mb-2" />
-                <CardTitle>Reports</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  Generate and export comprehensive system reports.
-                </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Manage Events
+                </Button>
               </CardContent>
             </Card>
           </div>

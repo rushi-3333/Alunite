@@ -16,6 +16,9 @@ import NotFound from "./pages/NotFound";
 import AdminProfile from "./pages/admin/AdminProfile";
 import UserManagement from "./pages/admin/UserManagement";
 import EventManagement from "./pages/admin/EventManagement";
+import FacultyMonitoring from "./pages/admin/FacultyMonitoring";
+import AlumniMonitoring from "./pages/admin/AlumniMonitoring";
+import StudentMonitoring from "./pages/admin/StudentMonitoring";
 
 // Alumni pages
 import AlumniProfile from "./pages/alumni/AlumniProfile";
@@ -75,6 +78,46 @@ const App = () => (
             />
             <Route 
               path="/admin/events" 
+              element={
+                <ProtectedRoute>
+                  <EventManagement />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/user-management" 
+              element={
+                <ProtectedRoute>
+                  <UserManagement />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/faculty-monitoring" 
+              element={
+                <ProtectedRoute>
+                  <FacultyMonitoring />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/alumni-monitoring" 
+              element={
+                <ProtectedRoute>
+                  <AlumniMonitoring />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/student-monitoring" 
+              element={
+                <ProtectedRoute>
+                  <StudentMonitoring />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/event-management" 
               element={
                 <ProtectedRoute>
                   <EventManagement />
