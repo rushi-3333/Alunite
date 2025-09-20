@@ -126,6 +126,9 @@ const FacultyMonitoring = () => {
               {member.department && (
                 <p>Department: {member.department}</p>
               )}
+              {member.role === 'student' && member.roll_number && (
+                <p>Roll Number: {member.roll_number}</p>
+              )}
             </div>
 
             {member.bio && (

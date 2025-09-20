@@ -102,6 +102,9 @@ const StudentMonitoring = () => {
               {student.department && (
                 <p>Department: {student.department}</p>
               )}
+              {student.roll_number && (
+                <p>Roll Number: {student.roll_number}</p>
+              )}
               {student.graduation_year && (
                 <p>Expected Graduation: {student.graduation_year}</p>
               )}

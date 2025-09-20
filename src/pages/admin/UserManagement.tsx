@@ -118,6 +118,9 @@ const UserManagement = () => {
               {user.department && (
                 <p>Department: {user.department}</p>
               )}
+              {user.role === 'student' && user.roll_number && (
+                <p>Roll Number: {user.roll_number}</p>
+              )}
               {user.current_company && (
                 <p>Company: {user.current_company}</p>
               )}

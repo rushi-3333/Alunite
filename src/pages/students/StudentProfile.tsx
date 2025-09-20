@@ -21,6 +21,8 @@ interface Profile {
   bio?: string
   department?: string
   year_of_study?: string
+  roll_number?: string
+  graduation_year?: number
   avatar_url?: string
   instagram?: string
   twitter?: string
@@ -315,6 +317,15 @@ const StudentProfile = () => {
                       value={profile?.year_of_study || ''}
                       onChange={(e) => setProfile(prev => prev ? {...prev, year_of_study: e.target.value} : null)}
                       disabled={!isEditing}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium mb-1 block">Roll Number</label>
+                    <Input
+                      value={profile?.roll_number || ''}
+                      onChange={(e) => setProfile(prev => prev ? {...prev, roll_number: e.target.value} : null)}
+                      disabled={!isEditing}
+                      placeholder="Enter your roll number"
                     />
                   </div>
                 </div>

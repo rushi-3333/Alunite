@@ -185,6 +185,7 @@ export type Database = {
           phone: string | null
           profile_last_updated: string | null
           role: string | null
+          roll_number: string | null
           twitter_link: string | null
           updated_at: string
         }
@@ -205,6 +206,7 @@ export type Database = {
           phone?: string | null
           profile_last_updated?: string | null
           role?: string | null
+          roll_number?: string | null
           twitter_link?: string | null
           updated_at?: string
         }
@@ -225,6 +227,7 @@ export type Database = {
           phone?: string | null
           profile_last_updated?: string | null
           role?: string | null
+          roll_number?: string | null
           twitter_link?: string | null
           updated_at?: string
         }
