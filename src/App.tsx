@@ -23,6 +23,7 @@ import StudentMonitoring from "./pages/admin/StudentMonitoring";
 // Alumni pages
 import AlumniProfile from "./pages/alumni/AlumniProfile";
 import PostJob from "./pages/alumni/PostJob";
+import AlumniEventManagement from "./pages/alumni/EventManagement";
 
 // Student pages
 import StudentsSearch from "./pages/students/StudentsSearch";
@@ -135,10 +136,18 @@ const App = () => (
               } 
             />
             <Route 
-              path="/alumni/jobs" 
+              path="/alumni/post-job" 
               element={
                 <ProtectedRoute>
                   <PostJob />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/alumni/events" 
+              element={
+                <ProtectedRoute>
+                  <AlumniEventManagement />
                 </ProtectedRoute>
               } 
             />
