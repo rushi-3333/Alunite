@@ -6,10 +6,12 @@ import { useToast } from '@/hooks/use-toast'
 interface AuthContextType {
   user: User | null
   session: Session | null
+  userRole: string | null
   loading: boolean
   signUp: (email: string, password: string, userData: any) => Promise<void>
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
+  refreshUserRole: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -25,14 +27,34 @@ export const useAuth = () => {
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null)
   const [session, setSession] = useState<Session | null>(null)
+  const [userRole, setUserRole] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const { toast } = useToast()
+
+  const fetchUserRole = async (userId: string) => {
+    const { data } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .single()
+    
+    setUserRole(data?.role || null)
+  }
+
+  const refreshUserRole = async () => {
+    if (user) {
+      await fetchUserRole(user.id)
+    }
+  }
 
   useEffect(() => {
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session)
       setUser(session?.user ?? null)
+      if (session?.user) {
+        fetchUserRole(session.user.id)
+      }
       setLoading(false)
     })
 
@@ -42,6 +64,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } = supabase.auth.onAuthStateChange(async (event, session) => {
       setSession(session)
       setUser(session?.user ?? null)
+      if (session?.user) {
+        fetchUserRole(session.user.id)
+      } else {
+        setUserRole(null)
+      }
       setLoading(false)
     })
 
@@ -118,10 +145,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const value = {
     user,
     session,
+    userRole,
     loading,
     signUp,
     signIn,
     signOut,
+    refreshUserRole,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -7,7 +7,7 @@ import AlumniDashboard from '@/pages/AlumniDashboard'
 import Dashboard from '@/pages/Dashboard'
 
 const RoleBasedDashboard = () => {
-  const { user, loading } = useAuth()
+  const { user, userRole, loading } = useAuth()
 
   if (loading) {
     return (
@@ -17,11 +17,8 @@ const RoleBasedDashboard = () => {
     )
   }
 
-  // Get user role from metadata
-  const userRole = user?.user_metadata?.role?.toLowerCase()
-
-  // Render appropriate dashboard based on user role
-  switch (userRole) {
+  // Render appropriate dashboard based on user role from user_roles table
+  switch (userRole?.toLowerCase()) {
     case 'student':
       return <StudentDashboard />
     case 'faculty':
