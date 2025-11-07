@@ -56,9 +56,13 @@ export default function AdminUserManagement() {
             .from('user_roles')
             .select('role')
             .eq('user_id', profile.id)
-            .single();
+            .maybeSingle();
           
-          return { ...profile, role: roleData?.role || 'user' };
+          return { 
+            ...profile, 
+            role: roleData?.role || 'student',
+            linkedin_link: ''
+          };
         })
       );
       setUsers(usersWithRoles);
@@ -87,7 +91,7 @@ export default function AdminUserManagement() {
     try {
       const { error } = await supabase
         .from('user_roles')
-        .upsert({ user_id: userId, role: newRole });
+        .upsert([{ user_id: userId, role: newRole as any }]);
       
       if (error) throw error;
       
@@ -259,7 +263,7 @@ export default function AdminUserManagement() {
                     Connect
                   </Button>
                   <Select value={user.role} onValueChange={(role) => handleRoleChange(user.id, role)}>
-                    <SelectTrigger className="flex-1" size="sm">
+                    <SelectTrigger className="flex-1">
                       <Shield className="mr-2 h-4 w-4" />
                       <SelectValue />
                     </SelectTrigger>
