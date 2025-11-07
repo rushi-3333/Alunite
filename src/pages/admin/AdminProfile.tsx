@@ -22,6 +22,7 @@ const AdminProfile = () => {
     instagram_link: '',
     twitter_link: '',
     facebook_link: '',
+    linkedin_link: '',
     department: ''
   })
   const [achievements, setAchievements] = useState([])
@@ -44,7 +45,21 @@ const AdminProfile = () => {
         .single()
 
       if (error) throw error
-      if (data) setProfile(data)
+      if (data) {
+        // Ensure linkedin_link exists with a default value
+        setProfile({
+          first_name: data.first_name || '',
+          last_name: data.last_name || '',
+          email: data.email || '',
+          phone: data.phone || '',
+          bio: data.bio || '',
+          instagram_link: data.instagram_link || '',
+          twitter_link: data.twitter_link || '',
+          facebook_link: data.facebook_link || '',
+          linkedin_link: '',
+          department: data.department || ''
+        })
+      }
     } catch (error) {
       console.error('Error fetching profile:', error)
     }
@@ -196,7 +211,16 @@ const AdminProfile = () => {
 
                 <div className="space-y-4">
                   <h3 className="text-lg font-semibold">Social Media Links</h3>
-                  <div className="grid md:grid-cols-3 gap-4">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="linkedin">LinkedIn</Label>
+                      <Input
+                        id="linkedin"
+                        placeholder="https://linkedin.com/in/..."
+                        value={profile.linkedin_link || ''}
+                        onChange={(e) => setProfile({ ...profile, linkedin_link: e.target.value })}
+                      />
+                    </div>
                     <div>
                       <Label htmlFor="instagram">Instagram</Label>
                       <Input

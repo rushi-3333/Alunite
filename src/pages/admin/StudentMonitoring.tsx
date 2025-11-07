@@ -1,18 +1,21 @@
 import React, { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { supabase } from '@/integrations/supabase/client'
 import { useToast } from '@/hooks/use-toast'
-import { Search, UserCheck, Instagram, Twitter, Facebook, Phone, Mail } from 'lucide-react'
+import { Search, UserCheck, Instagram, Twitter, Facebook, Linkedin, Phone, Mail } from 'lucide-react'
+import { ConnectModal } from '@/components/ConnectModal'
 
 const StudentMonitoring = () => {
   const [students, setStudents] = useState([])
   const [filteredStudents, setFilteredStudents] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
+  const [selectedStudent, setSelectedStudent] = useState(null)
+  const [isConnectModalOpen, setIsConnectModalOpen] = useState(false)
   const { toast } = useToast()
 
   useEffect(() => {
@@ -59,11 +62,9 @@ const StudentMonitoring = () => {
     setFilteredStudents(filtered)
   }
 
-  const handleConnect = async (studentId) => {
-    toast({
-      title: "Connection Sent",
-      description: "Connection request sent to student",
-    })
+  const handleConnect = (student) => {
+    setSelectedStudent(student)
+    setIsConnectModalOpen(true)
   }
 
   const StudentCard = ({ student }) => (
@@ -133,8 +134,13 @@ const StudentMonitoring = () => {
                     <Facebook className="w-4 h-4 text-blue-600 hover:text-blue-700" />
                   </a>
                 )}
+                {student.linkedin_link && (
+                  <a href={student.linkedin_link} target="_blank" rel="noopener noreferrer">
+                    <Linkedin className="w-4 h-4 text-blue-700 hover:text-blue-800" />
+                  </a>
+                )}
               </div>
-              <Button size="sm" onClick={() => handleConnect(student.id)}>
+              <Button size="sm" onClick={() => handleConnect(student)}>
                 Connect
               </Button>
             </div>
@@ -156,7 +162,6 @@ const StudentMonitoring = () => {
           </h1>
         </div>
 
-        {/* Search */}
         <Card className="mb-8 bg-card/80 backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="relative">
@@ -171,7 +176,6 @@ const StudentMonitoring = () => {
           </CardContent>
         </Card>
 
-        {/* Student Statistics */}
         <Card className="mb-8 bg-card/80 backdrop-blur-sm">
           <CardContent className="p-4 text-center">
             <div className="text-2xl font-bold text-primary">{filteredStudents.length}</div>
@@ -179,7 +183,6 @@ const StudentMonitoring = () => {
           </CardContent>
         </Card>
 
-        {/* Students Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredStudents.map((student) => (
             <StudentCard key={student.id} student={student} />
@@ -198,6 +201,14 @@ const StudentMonitoring = () => {
           </Card>
         )}
       </div>
+
+      {selectedStudent && (
+        <ConnectModal 
+          isOpen={isConnectModalOpen}
+          onClose={() => setIsConnectModalOpen(false)}
+          user={selectedStudent}
+        />
+      )}
     </div>
   )
 }

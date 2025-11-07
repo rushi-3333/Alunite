@@ -6,13 +6,16 @@ import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { supabase } from '@/integrations/supabase/client'
 import { useToast } from '@/hooks/use-toast'
-import { Search, GraduationCap, Instagram, Twitter, Facebook, Phone, Mail, Award } from 'lucide-react'
+import { Search, GraduationCap, Instagram, Twitter, Facebook, Linkedin, Phone, Mail } from 'lucide-react'
+import { ConnectModal } from '@/components/ConnectModal'
 
 const AlumniMonitoring = () => {
   const [alumni, setAlumni] = useState([])
   const [filteredAlumni, setFilteredAlumni] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
+  const [selectedAlumni, setSelectedAlumni] = useState(null)
+  const [isConnectModalOpen, setIsConnectModalOpen] = useState(false)
   const { toast } = useToast()
 
   useEffect(() => {
@@ -60,11 +63,9 @@ const AlumniMonitoring = () => {
     setFilteredAlumni(filtered)
   }
 
-  const handleConnect = async (alumniId) => {
-    toast({
-      title: "Connection Sent",
-      description: "Connection request sent to alumni",
-    })
+  const handleConnect = (alum) => {
+    setSelectedAlumni(alum)
+    setIsConnectModalOpen(true)
   }
 
   const AlumniCard = ({ alum }) => (
@@ -137,8 +138,13 @@ const AlumniMonitoring = () => {
                     <Facebook className="w-4 h-4 text-blue-600 hover:text-blue-700" />
                   </a>
                 )}
+                {alum.linkedin_link && (
+                  <a href={alum.linkedin_link} target="_blank" rel="noopener noreferrer">
+                    <Linkedin className="w-4 h-4 text-blue-700 hover:text-blue-800" />
+                  </a>
+                )}
               </div>
-              <Button size="sm" onClick={() => handleConnect(alum.id)}>
+              <Button size="sm" onClick={() => handleConnect(alum)}>
                 Connect
               </Button>
             </div>
@@ -160,7 +166,6 @@ const AlumniMonitoring = () => {
           </h1>
         </div>
 
-        {/* Search */}
         <Card className="mb-8 bg-card/80 backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="relative">
@@ -175,7 +180,6 @@ const AlumniMonitoring = () => {
           </CardContent>
         </Card>
 
-        {/* Alumni Statistics */}
         <Card className="mb-8 bg-card/80 backdrop-blur-sm">
           <CardContent className="p-4 text-center">
             <div className="text-2xl font-bold text-primary">{filteredAlumni.length}</div>
@@ -183,7 +187,6 @@ const AlumniMonitoring = () => {
           </CardContent>
         </Card>
 
-        {/* Alumni Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAlumni.map((alum) => (
             <AlumniCard key={alum.id} alum={alum} />
@@ -202,6 +205,14 @@ const AlumniMonitoring = () => {
           </Card>
         )}
       </div>
+
+      {selectedAlumni && (
+        <ConnectModal 
+          isOpen={isConnectModalOpen}
+          onClose={() => setIsConnectModalOpen(false)}
+          user={selectedAlumni}
+        />
+      )}
     </div>
   )
 }

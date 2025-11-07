@@ -1,18 +1,21 @@
 import React, { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { supabase } from '@/integrations/supabase/client'
 import { useToast } from '@/hooks/use-toast'
-import { Search, BookOpen, Instagram, Twitter, Facebook, Phone, Mail, Plus, Minus } from 'lucide-react'
+import { Search, BookOpen, Instagram, Twitter, Facebook, Linkedin, Phone, Mail, Minus } from 'lucide-react'
+import { ConnectModal } from '@/components/ConnectModal'
 
 const FacultyMonitoring = () => {
   const [faculty, setFaculty] = useState([])
   const [filteredFaculty, setFilteredFaculty] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
+  const [selectedFaculty, setSelectedFaculty] = useState(null)
+  const [isConnectModalOpen, setIsConnectModalOpen] = useState(false)
   const { toast } = useToast()
 
   useEffect(() => {
@@ -59,12 +62,9 @@ const FacultyMonitoring = () => {
     setFilteredFaculty(filtered)
   }
 
-  const handleConnect = async (facultyId) => {
-    // Implementation for connection request
-    toast({
-      title: "Connection Sent",
-      description: "Connection request sent to faculty member",
-    })
+  const handleConnect = (faculty) => {
+    setSelectedFaculty(faculty)
+    setIsConnectModalOpen(true)
   }
 
   const handleRemoveFaculty = async (facultyId) => {
@@ -126,9 +126,6 @@ const FacultyMonitoring = () => {
               {member.department && (
                 <p>Department: {member.department}</p>
               )}
-              {member.role === 'student' && member.roll_number && (
-                <p>Roll Number: {member.roll_number}</p>
-              )}
             </div>
 
             {member.bio && (
@@ -154,9 +151,14 @@ const FacultyMonitoring = () => {
                     <Facebook className="w-4 h-4 text-blue-600 hover:text-blue-700" />
                   </a>
                 )}
+                {member.linkedin_link && (
+                  <a href={member.linkedin_link} target="_blank" rel="noopener noreferrer">
+                    <Linkedin className="w-4 h-4 text-blue-700 hover:text-blue-800" />
+                  </a>
+                )}
               </div>
               <div className="flex gap-2">
-                <Button size="sm" onClick={() => handleConnect(member.id)}>
+                <Button size="sm" onClick={() => handleConnect(member)}>
                   Connect
                 </Button>
                 <Button size="sm" variant="destructive" onClick={() => handleRemoveFaculty(member.id)}>
@@ -182,7 +184,6 @@ const FacultyMonitoring = () => {
           </h1>
         </div>
 
-        {/* Search */}
         <Card className="mb-8 bg-card/80 backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="relative">
@@ -197,7 +198,6 @@ const FacultyMonitoring = () => {
           </CardContent>
         </Card>
 
-        {/* Faculty Statistics */}
         <Card className="mb-8 bg-card/80 backdrop-blur-sm">
           <CardContent className="p-4 text-center">
             <div className="text-2xl font-bold text-primary">{filteredFaculty.length}</div>
@@ -205,7 +205,6 @@ const FacultyMonitoring = () => {
           </CardContent>
         </Card>
 
-        {/* Faculty Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredFaculty.map((member) => (
             <FacultyCard key={member.id} member={member} />
@@ -224,6 +223,14 @@ const FacultyMonitoring = () => {
           </Card>
         )}
       </div>
+
+      {selectedFaculty && (
+        <ConnectModal 
+          isOpen={isConnectModalOpen}
+          onClose={() => setIsConnectModalOpen(false)}
+          user={selectedFaculty}
+        />
+      )}
     </div>
   )
 }
