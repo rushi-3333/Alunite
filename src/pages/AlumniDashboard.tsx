@@ -13,6 +13,7 @@ import {
   LogOut,
   UserCircle
 } from 'lucide-react'
+import { NotificationBell } from '@/components/NotificationBell'
 
 const AlumniDashboard = () => {
   const { user, signOut } = useAuth()
@@ -72,10 +73,13 @@ const AlumniDashboard = () => {
                 Welcome back, {user?.user_metadata?.first_name || user?.email}
               </p>
             </div>
-            <Button onClick={handleSignOut} variant="outline" size="sm">
-              <LogOut className="w-4 h-4 mr-2" />
-              Sign Out
-            </Button>
+            <div className="flex items-center gap-4">
+              <NotificationBell />
+              <Button onClick={handleSignOut} variant="outline" size="sm">
+                <LogOut className="w-4 h-4 mr-2" />
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
       </header>

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Shield, Users, BarChart3, Settings, Database, UserCheck, FileText, AlertTriangle, GraduationCap, BookOpen, Calendar } from 'lucide-react'
+import { NotificationBell } from '@/components/NotificationBell'
 
 const AdminDashboard = () => {
   const { user, signOut } = useAuth()
@@ -45,6 +46,7 @@ const AdminDashboard = () => {
                   Events
                 </Button>
               </nav>
+              <NotificationBell />
               <Button onClick={handleSignOut} variant="outline">
                 Sign Out
               </Button>
