@@ -19,6 +19,7 @@ import EventManagement from "./pages/admin/EventManagement";
 import FacultyMonitoring from "./pages/admin/FacultyMonitoring";
 import AlumniMonitoring from "./pages/admin/AlumniMonitoring";
 import StudentMonitoring from "./pages/admin/StudentMonitoring";
+import AdminPostJob from "./pages/admin/PostJob";
 
 // Alumni pages
 import AlumniProfile from "./pages/alumni/AlumniProfile";
@@ -122,6 +123,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <EventManagement />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/post-job" 
+              element={
+                <ProtectedRoute>
+                  <AdminPostJob />
                 </ProtectedRoute>
               } 
             />

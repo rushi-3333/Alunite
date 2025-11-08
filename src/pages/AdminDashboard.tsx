@@ -19,13 +19,13 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-secondary/10">
+    <div className="min-h-screen bg-gradient-to-br from-background via-purple/5 to-teal/10">
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-purple to-teal bg-clip-text text-transparent">
                 Admin Dashboard
               </h1>
               <p className="text-muted-foreground">Welcome, {user?.user_metadata?.first_name || user?.email}</p>
@@ -55,7 +55,7 @@ const AdminDashboard = () => {
 
       <div className="container mx-auto px-4 py-8">
         {/* Admin Profile Card */}
-        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-primary/20">
+        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-purple/20 shadow-ai">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Shield className="w-5 h-5 text-primary" />
@@ -85,7 +85,7 @@ const AdminDashboard = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <Badge variant="secondary" className="mb-4">System Management</Badge>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-purple to-teal bg-clip-text text-transparent">
               Platform Overview
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -160,7 +160,7 @@ const AdminDashboard = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <Badge variant="outline" className="mb-4">Administrative Tools</Badge>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-teal to-purple bg-clip-text text-transparent">
               Management Center
             </h2>
           </div>
@@ -248,10 +248,25 @@ const AdminDashboard = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Manage events, news, updates, job postings and workshops.
+                  Create and manage events, workshops, and webinars for the community.
                 </p>
                 <Button className="mt-4 w-full" size="sm">
                   Manage Events
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm cursor-pointer" onClick={() => navigate('/admin/post-job')}>
+              <CardHeader>
+                <GraduationCap className="w-8 h-8 text-teal-500 mb-2" />
+                <CardTitle>Job Management</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Post job opportunities and internships for students and alumni.
+                </p>
+                <Button className="mt-4 w-full" size="sm">
+                  Manage Jobs
                 </Button>
               </CardContent>
             </Card>

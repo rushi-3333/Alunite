@@ -19,13 +19,13 @@ const FacultyDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-secondary/10">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent/5 to-primary/10">
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                 Faculty Portal
               </h1>
               <p className="text-muted-foreground">Welcome, Professor {user?.user_metadata?.first_name || user?.email}</p>
@@ -39,7 +39,7 @@ const FacultyDashboard = () => {
 
       <div className="container mx-auto px-4 py-8">
         {/* Faculty Profile Card */}
-        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-primary/20">
+        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-accent/20 shadow-medium">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-primary" />
@@ -71,7 +71,7 @@ const FacultyDashboard = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <Badge variant="secondary" className="mb-4">Teaching Tools</Badge>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
               Course Management
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -125,7 +125,7 @@ const FacultyDashboard = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <Badge variant="outline" className="mb-4">Academic Resources</Badge>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               Faculty Tools
             </h2>
           </div>

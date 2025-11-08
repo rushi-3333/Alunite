@@ -19,13 +19,13 @@ const StudentDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-secondary/10">
+    <div className="min-h-screen bg-gradient-to-br from-background via-ocean/5 to-emerald/10">
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-ocean to-emerald bg-clip-text text-transparent">
                 Student Portal
               </h1>
               <p className="text-muted-foreground">Welcome back, {user?.user_metadata?.first_name || user?.email}</p>
@@ -55,7 +55,7 @@ const StudentDashboard = () => {
 
       <div className="container mx-auto px-4 py-8">
         {/* Student Profile Card */}
-        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-primary/20">
+        <Card className="mb-8 bg-card/80 backdrop-blur-sm border-ocean/20 shadow-ocean">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <GraduationCap className="w-5 h-5 text-primary" />
@@ -87,7 +87,7 @@ const StudentDashboard = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <Badge variant="secondary" className="mb-4">Student Resources</Badge>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-ocean to-emerald bg-clip-text text-transparent">
               Your Learning Journey
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -156,7 +156,7 @@ const StudentDashboard = () => {
         <section className="mb-12">
           <div className="text-center mb-8">
             <Badge variant="outline" className="mb-4">Academic Progress</Badge>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-emerald to-ocean bg-clip-text text-transparent">
               Your Achievements
             </h2>
           </div>

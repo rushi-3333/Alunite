@@ -59,13 +59,13 @@ const AlumniDashboard = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-primary/5 to-secondary/10">
+    <div className="min-h-screen bg-gradient-to-br from-background via-teal/5 to-secondary/10">
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-teal to-accent bg-clip-text text-transparent">
                 Alumni Dashboard
               </h1>
               <p className="text-muted-foreground">
@@ -82,7 +82,7 @@ const AlumniDashboard = () => {
 
       <div className="container mx-auto px-4 py-8">
         {/* Welcome Card */}
-        <Card className="mb-8 bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 border-primary/20">
+        <Card className="mb-8 bg-gradient-to-r from-teal/10 via-accent/10 to-emerald/10 border-teal/20 shadow-medium">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="w-6 h-6 text-primary" />
@@ -141,7 +141,7 @@ const AlumniDashboard = () => {
           {dashboardFeatures.map((feature) => (
             <Card
               key={feature.path}
-              className="group cursor-pointer hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm hover:border-primary/50"
+              className="group cursor-pointer hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm hover:border-teal/50"
               onClick={() => navigate(feature.path)}
             >
               <CardHeader>
@@ -161,7 +161,7 @@ const AlumniDashboard = () => {
         </div>
 
         {/* Information Section */}
-        <Card className="mt-8 bg-card/80 backdrop-blur-sm border-accent/20">
+        <Card className="mt-8 bg-card/80 backdrop-blur-sm border-teal/20">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="w-5 h-5 text-accent" />
@@ -171,23 +171,23 @@ const AlumniDashboard = () => {
           <CardContent>
             <ul className="space-y-2 text-muted-foreground">
               <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
+                <span className="text-teal mt-1">•</span>
                 <span>Post relevant job opportunities to help students and fellow alumni</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
+                <span className="text-teal mt-1">•</span>
                 <span>Create and manage events to foster community engagement</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
+                <span className="text-teal mt-1">•</span>
                 <span>Share your achievements and inspire the next generation</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
+                <span className="text-teal mt-1">•</span>
                 <span>Mentor students and provide career guidance</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
+                <span className="text-teal mt-1">•</span>
                 <span>Maintain professional and respectful communication</span>
               </li>
             </ul>
