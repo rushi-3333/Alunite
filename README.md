@@ -1,10 +1,38 @@
-# Welcome to your Lovable project
+# Alunite
 
-## Project info
+A campus alumni platform that helps students find alumni and gives college staff tools to manage users and events.
+
+## Explore the app
+
+- **Directory** · Search for alumni at `/alumni-search`.
+- **Dashboard** · Sign in at `/login` and open `/dashboard` to see the tools for your role.
+- **Administration** · Administrators can manage accounts at `/admin/users` and events at `/admin/events`.
+
+The [route map](src/App.tsx) shows how the screens fit together.
+
+## Run the frontend
+
+With Node.js and npm installed, run these commands from the repository root.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Access to protected pages requires an account with the appropriate role.
+
+Run `npm run lint` to check the code and `npm run build` to create a production build.
+
+<details>
+<summary>Original Lovable setup and deployment notes</summary>
+
+## Welcome to your Lovable project
+
+### Project info
 
 **URL**: https://lovable.dev/projects/4bbf7dab-1bc4-403d-8571-ce97e8576543
 
-## How can I edit this code?
+### How can I edit this code?
 
 There are several ways of editing your application.
 
@@ -23,16 +51,16 @@ The only requirement is having Node.js & npm installed - [install with nvm](http
 Follow these steps:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+## Step 1: Clone the repository using the project's Git URL.
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+## Step 2: Navigate to the project directory.
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
+## Step 3: Install the necessary dependencies.
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
 
@@ -50,7 +78,7 @@ npm run dev
 - Click on "New codespace" to launch a new Codespace environment.
 - Edit files directly within the Codespace and commit and push your changes once you're done.
 
-## What technologies are used for this project?
+### What technologies are used for this project?
 
 This project is built with:
 
@@ -60,14 +88,17 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
-## How can I deploy this project?
+### How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/4bbf7dab-1bc4-403d-8571-ce97e8576543) and click on Share -> Publish.
 
-## Can I connect a custom domain to my Lovable project?
+### Can I connect a custom domain to my Lovable project?
 
 Yes, you can!
 
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+
+</details>
