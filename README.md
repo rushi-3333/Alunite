@@ -1,107 +1,23 @@
 # Alunite
 
-**[Interactive sample](https://rushi-3333.github.io/Rushi-Protfolio/demos/alumni/)** · Search sample profiles by year, employer and skill, then shortlist matches. The directory demo has no sign-in. The full app uses Supabase and requires VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.
+Search alumni, publish opportunities, and coordinate campus events. Students, alumni, faculty and administrators use the same React and TypeScript application. A same-origin Node function checks the HttpOnly session, applies access rules and queries MongoDB. The existing query interface keeps a compile-time SDK type for compatibility. It does not connect to Supabase.
 
-A campus alumni platform that helps students find alumni and gives college staff tools to manage users and events.
+## Local execution
 
-## Explore the app
-
-- **Directory** · Search for alumni at `/alumni-search`.
-- **Dashboard** · Sign in at `/login` and open `/dashboard` to see the tools for your role.
-- **Administration** · Administrators can manage accounts at `/admin/users` and events at `/admin/events`.
-
-The [route map](src/App.tsx) shows how the screens fit together.
-
-## Run the frontend
-
-With Node.js and npm installed, run these commands from the repository root.
+Use Node 22 or newer and run `npm ci`. Copy .env.example to .env and set MONGO_URI with the database path /rushi_alunite. Use a dedicated account restricted to this database. Never place server secrets in VITE_ variables.
 
 ```sh
-npm install
+node --env-file=.env server/local.mjs
+# In another terminal
 npm run dev
 ```
 
-Open the local URL printed by Vite. Access to protected pages requires an account with the appropriate role.
+The API listens on port 3101. Vite proxies /api/data. Run `npm run build` for production. Existing Supabase migration files are historical and must not be run for this branch.
 
-Run `npm run lint` to check the code and `npm run build` to create a production build.
+## Access and isolated fixtures
 
-<details>
-<summary>Original Lovable setup and deployment notes</summary>
+Only on an empty QA database set SAMPLE_ONLY=1. Run `node --env-file=.env server/seed.mjs /private/path/roles.json` once. Use a directory outside Git, keep the file private and keep public registration closed on that deployment. Passwords are randomly generated and stored with per-user salts and scrypt. This script refuses populated account collections. No sample password belongs in frontend assets.
 
-## Welcome to your Lovable project
+## Deployment checks
 
-### Project info
-
-**URL**: https://lovable.dev/projects/4bbf7dab-1bc4-403d-8571-ce97e8576543
-
-### How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/4bbf7dab-1bc4-403d-8571-ce97e8576543) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-## Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-## Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-## Step 3: Install the necessary dependencies.
-npm i
-
-## Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-### What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-### How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/4bbf7dab-1bc4-403d-8571-ce97e8576543) and click on Share -> Publish.
-
-### Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
-
-
-</details>
-
+Import the repository root as Vite on Vercel. Configure MONGO_URI separately per environment. Use npm ci, npm run build and dist. The server creates indexes for sessions, account identities and common queries. After setting variables, redeploy the selected commit. Check role dashboards, search, job editing and event permissions. Test again after restart. Email recovery, extended faculty tools and full profile workflows still need testing. No production MongoDB connection has been verified.

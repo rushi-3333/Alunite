@@ -6,179 +6,32 @@ import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 
-// Enhanced mock data with diverse domains and companies
-const mockAlumni = [
-  {
-    id: 1,
-    name: "Sarah Chen",
-    initials: "SC",
-    position: "Senior Software Engineer",
-    company: "Microsoft",
-    companyColor: "bg-blue-600",
-    batch: "2019",
-    location: "Seattle, WA",
-    skills: ["React", "TypeScript", "Azure"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 2,
-    name: "David Rodriguez",
-    initials: "DR",
-    position: "Product Manager",
-    company: "Google",
-    companyColor: "bg-red-500",
-    batch: "2017",
-    location: "Mountain View, CA",
-    skills: ["Product Strategy", "Analytics", "AI/ML"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 3,
-    name: "Emily Johnson",
-    initials: "EJ",
-    position: "UX Designer",
-    company: "Microsoft",
-    companyColor: "bg-blue-600",
-    batch: "2020",
-    location: "Redmond, WA",
-    skills: ["Figma", "Design Systems", "User Research"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 4,
-    name: "Michael Park",
-    initials: "MP",
-    position: "Data Scientist",
-    company: "Netflix",
-    companyColor: "bg-red-600",
-    batch: "2018",
-    location: "Los Gatos, CA",
-    skills: ["Python", "Machine Learning", "SQL"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 5,
-    name: "Jessica Wu",
-    initials: "JW",
-    position: "DevOps Engineer",
-    company: "Amazon",
-    companyColor: "bg-orange-500",
-    batch: "2019",
-    location: "Seattle, WA",
-    skills: ["AWS", "Docker", "Kubernetes"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 6,
-    name: "Robert Kim",
-    initials: "RK",
-    position: "Frontend Developer",
-    company: "Apple",
-    companyColor: "bg-gray-800",
-    batch: "2021",
-    location: "Cupertino, CA",
-    skills: ["Swift", "React", "iOS Development"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 7,
-    name: "Lisa Martinez",
-    initials: "LM",
-    position: "Marketing Director",
-    company: "Meta",
-    companyColor: "bg-blue-500",
-    batch: "2016",
-    location: "Menlo Park, CA",
-    skills: ["Digital Marketing", "Growth", "Analytics"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 8,
-    name: "James Thompson",
-    initials: "JT",
-    position: "Financial Analyst",
-    company: "Goldman Sachs",
-    companyColor: "bg-gray-700",
-    batch: "2020",
-    location: "New York, NY",
-    skills: ["Financial Modeling", "Risk Analysis", "Excel"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 9,
-    name: "Anna Kowalski",
-    initials: "AK",
-    position: "Cybersecurity Specialist",
-    company: "IBM",
-    companyColor: "bg-blue-700",
-    batch: "2019",
-    location: "Austin, TX",
-    skills: ["Penetration Testing", "Security Architecture", "Python"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 10,
-    name: "Daniel Lee",
-    initials: "DL",
-    position: "Blockchain Developer",
-    company: "Coinbase",
-    companyColor: "bg-indigo-600",
-    batch: "2018",
-    location: "San Francisco, CA",
-    skills: ["Solidity", "Web3", "Smart Contracts"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 11,
-    name: "Rachel Green",
-    initials: "RG",
-    position: "AI Research Scientist",
-    company: "OpenAI",
-    companyColor: "bg-green-600",
-    batch: "2017",
-    location: "San Francisco, CA",
-    skills: ["Deep Learning", "NLP", "PyTorch"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  },
-  {
-    id: 12,
-    name: "Kevin Zhang",
-    initials: "KZ",
-    position: "Cloud Architect",
-    company: "Salesforce",
-    companyColor: "bg-cyan-500",
-    batch: "2019",
-    location: "San Francisco, CA",
-    skills: ["Cloud Infrastructure", "Microservices", "API Design"],
-    verified: true,
-    avatar: "./placeholder.svg"
-  }
-]
-
-const quickFilters = [
-  "Microsoft", "Google", "Amazon", "Apple", "Meta", "Netflix",
-  "2019", "2020", "2021", "Seattle", "San Francisco", "New York",
-  "Product Manager", "Software Engineer", "Data Scientist", "UX Designer"
-]
-
+import {supabase} from '@/integrations/supabase/client'
+type Person={id:string,name:string,initials:string,company:string,position:string,batch:string,location:string,skills:string[],avatar:string,companyColor:string,verified:boolean}
 const AlumniSearch = () => {
+  const [people,setPeople]=useState<Person[]>([])
+  const [status,setStatus]=useState("Loading directory…")
+  React.useEffect(()=>{
+    let current=true
+    supabase.from("profiles").select("*").eq("role","alumni").then(({data,error})=>{
+      if(!current)return
+      setStatus(error?"Directory unavailable. Please sign in and retry.":"")
+      setPeople((data||[]).map(p=>({
+        id:p.id,name:[p.first_name,p.last_name].join(" "),initials:(p.first_name?.[0]||"")+(p.last_name?.[0]||""),
+        position:p.job_role||p.department||"",company:p.current_company||"",companyColor:"bg-primary",
+        batch:String(p.graduation_year||"—"),location:p.location||"",verified:p.is_verified===true,
+        skills:Array.isArray(p.skills)?p.skills:[],avatar:p.avatar_url||""
+      })))
+    })
+    return ()=>{current=false}
+  },[])
+  const quickFilters=Array.from(new Set(people.flatMap(p=>[p.company,p.position]).filter(Boolean))).slice(0,10)
   const [searchQuery, setSearchQuery] = useState("")
-  const [saved, setSaved] = useState<number[]>([])
+  const [saved, setSaved] = useState<string[]>([])
   const handleSearch = setSearchQuery
   const handleQuickFilter = setSearchQuery
   const terms = searchQuery.toLowerCase().trim().split(/\s+/)
-  const results = mockAlumni.filter(person => {
+  const results = people.filter(person => {
     const text = [person.name, person.company, person.position, person.batch,
       person.location, ...person.skills].join(' ').toLowerCase()
     return terms.every(term => text.includes(term))
@@ -193,7 +46,7 @@ const AlumniSearch = () => {
             Smart Alumni Discovery
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Explore sample profiles by employer, role, location, graduation year or skill. 
+            Explore alumni profiles by employer, role, location, graduation year or skill. 
             Shortlist people for this session.
           </p>
         </div>
@@ -240,16 +93,16 @@ const AlumniSearch = () => {
             <div className="text-muted-foreground">Results Found</div>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-green-500 mb-2">{mockAlumni.length}</div>
-            <div className="text-muted-foreground">Sample Profiles</div>
+            <div className="text-4xl font-bold text-green-500 mb-2">{people.length}</div>
+            <div className="text-muted-foreground">Directory Profiles</div>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-blue-500 mb-2">{mockAlumni.filter(person => person.verified).length}</div>
+            <div className="text-4xl font-bold text-blue-500 mb-2">{people.filter(person => person.verified).length}</div>
             <div className="text-muted-foreground">Verified Profiles</div>
           </div>
         </div>
 
-        {/* Results Grid */}
+        {status && <p role="status" className="text-center">{status}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
             {results.map((alumni) => (
               <Card key={alumni.id} className="p-6 hover:shadow-lg transition-shadow border-border/50">

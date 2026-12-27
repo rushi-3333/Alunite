@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     toast({
       title: "Account created successfully!",
-      description: "Please check your email to verify your account.",
+      description: "Sign in with your email and password.",
     })
   }
 

@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 
 interface ProtectedRouteProps {
@@ -6,7 +6,8 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { user, loading } = useAuth()
+  const { user, loading, userRole } = useAuth()
+  const {pathname}=useLocation()
 
   if (loading) {
     return (
@@ -20,6 +21,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     return <Navigate to="/login" replace />
   }
 
+  const required = {admin:"admin",alumni:"alumni",students:"student"}[pathname.split("/")[1]]
+  if(required && !userRole)return <p role="status">Checking permissions…</p>
+  if(required && userRole!==required)return <Navigate to="/dashboard" replace />
   return <>{children}</>
 }
 

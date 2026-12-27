@@ -24,14 +24,14 @@ const FacultyDashboard = () => {
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap gap-3 items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                 Faculty Portal
               </h1>
-              <p className="text-muted-foreground">Welcome, Professor {user?.user_metadata?.first_name || user?.email}</p>
+              <p className="text-muted-foreground break-all">Welcome, Professor {user?.user_metadata?.first_name || user?.email}</p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <NotificationBell />
               <Button onClick={handleSignOut} variant="outline">
                 Sign Out
@@ -51,7 +51,7 @@ const FacultyDashboard = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
                 <span className="text-2xl font-bold text-primary-foreground">
                   {(user?.user_metadata?.first_name?.[0] || user?.email?.[0] || 'F').toUpperCase()}

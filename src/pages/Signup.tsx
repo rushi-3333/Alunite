@@ -32,8 +32,8 @@ const Signup = () => {
       return;
     }
 
-    if (formData.password.length < 6) {
-      alert("Password must be at least 6 characters long!");
+    if (formData.password.length < 10) {
+      alert("Password must be at least 10 characters long!");
       return;
     }
     
@@ -136,8 +136,6 @@ const Signup = () => {
                   <SelectContent>
                     <SelectItem value="alumni">Alumni</SelectItem>
                     <SelectItem value="student">Current Student</SelectItem>
-                    <SelectItem value="faculty">Faculty/Staff</SelectItem>
-                    <SelectItem value="admin">Administrator</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

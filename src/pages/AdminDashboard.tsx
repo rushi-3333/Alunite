@@ -1,3 +1,4 @@
+import {supabase} from '@/integrations/supabase/client'
 import React from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
@@ -10,6 +11,15 @@ import { NotificationBell } from '@/components/NotificationBell'
 const AdminDashboard = () => {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const [counts,setCounts]=React.useState<number[]>([])
+  React.useEffect(()=>{
+    const roles=["all","student","faculty","alumni"]
+    Promise.all(roles.map(async role=>{
+      const query=supabase.from("profiles").select("id",{head:true,count:"exact"})
+      const {count}=await (role==="all"?query:query.eq("role",role))
+      return count
+    })).then(setCounts)
+  },[])
 
   const handleSignOut = async () => {
     try {
@@ -24,14 +34,14 @@ const AdminDashboard = () => {
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap gap-3 items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold bg-gradient-to-r from-purple to-teal bg-clip-text text-transparent">
                 Admin Dashboard
               </h1>
-              <p className="text-muted-foreground">Welcome, {user?.user_metadata?.first_name || user?.email}</p>
+              <p className="text-muted-foreground break-all">Welcome, {user?.user_metadata?.first_name || user?.email}</p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <nav className="hidden md:flex items-center gap-2">
                 <Button variant="ghost" size="sm" onClick={() => navigate('/admin/profile')}>
                   <Shield className="w-4 h-4 mr-2" />
@@ -65,7 +75,7 @@ const AdminDashboard = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
                 <Shield className="w-8 h-8 text-primary-foreground" />
               </div>
@@ -98,9 +108,9 @@ const AdminDashboard = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap gap-3 items-center justify-between">
                   <Users className="w-8 h-8 text-primary" />
-                  <Badge variant="outline">1,234</Badge>
+                  <Badge variant="outline">{counts[0]??"–"}</Badge>
                 </div>
                 <CardTitle className="text-lg">Total Users</CardTitle>
               </CardHeader>
@@ -113,9 +123,9 @@ const AdminDashboard = () => {
 
             <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap gap-3 items-center justify-between">
                   <UserCheck className="w-8 h-8 text-blue-500" />
-                  <Badge variant="outline">856</Badge>
+                  <Badge variant="outline">{counts[1]??"–"}</Badge>
                 </div>
                 <CardTitle className="text-lg">Students</CardTitle>
               </CardHeader>
@@ -128,9 +138,9 @@ const AdminDashboard = () => {
 
             <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap gap-3 items-center justify-between">
                   <FileText className="w-8 h-8 text-green-500" />
-                  <Badge variant="outline">342</Badge>
+                  <Badge variant="outline">{counts[2]??"–"}</Badge>
                 </div>
                 <CardTitle className="text-lg">Faculty</CardTitle>
               </CardHeader>
@@ -143,11 +153,11 @@ const AdminDashboard = () => {
 
             <Card className="group hover:shadow-lg transition-all duration-300 bg-card/80 backdrop-blur-sm">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap gap-3 items-center justify-between">
                   <AlertTriangle className="w-8 h-8 text-orange-500" />
-                  <Badge variant="outline">12</Badge>
+                  <Badge variant="outline">{counts[3]??"–"}</Badge>
                 </div>
-                <CardTitle className="text-lg">Pending</CardTitle>
+                <CardTitle className="text-lg">Alumni</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">

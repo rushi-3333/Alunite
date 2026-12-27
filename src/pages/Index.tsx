@@ -5,10 +5,7 @@ import RoleCards from "@/components/RoleCards";
 import AlumniAchievements from "@/components/AlumniAchievements";
 import { PublicEventsSection } from "@/components/PublicEventsSection";
 import { PublicJobsSection } from "@/components/PublicJobsSection";
-import TestimonialSection from "@/components/TestimonialSection";
 import AboutSection from "@/components/AboutSection";
-import AluminiconutSection from "@/components/AluminiconutSection";
-import OceanHazardPortal from "@/components/OceanHazardPortal";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -22,10 +19,7 @@ const Index = () => {
       <AlumniAchievements />
       <PublicEventsSection />
       <PublicJobsSection />
-      <TestimonialSection />
       <AboutSection />
-      <AluminiconutSection />
-      <OceanHazardPortal />
       <ContactSection />
       <Footer />
     </div>

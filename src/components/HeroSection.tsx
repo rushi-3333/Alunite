@@ -22,7 +22,7 @@ const HeroSection = () => {
           {/* AI Badge */}
           <div className="inline-flex items-center gap-2 glass-ai px-6 py-3 rounded-full mb-6 hover-glow transition-ai">
             <Zap className="w-5 h-5 text-white ai-pulse" />
-            <span className="text-white font-medium">AI-Powered Alumni Platform</span>
+            <span className="text-white font-medium">Alumni network</span>
           </div>
 
           <h1 className="text-6xl md:text-7xl font-bold text-white leading-tight">
@@ -36,35 +36,19 @@ const HeroSection = () => {
           </h1>
           
           <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-            The next-generation platform for centralized alumni data management, 
-            AI-powered networking, and integrated community services.
+            Find alumni by role and company, discover campus events and share job openings.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
-            <Button variant="hero" size="lg" className="px-12 py-6 text-lg font-semibold hover-lift shadow-glow ai-pulse">
+            <Button onClick={()=>window.location.assign("/signup")} variant="hero" size="lg" className="px-12 py-6 text-lg font-semibold hover-lift shadow-glow ai-pulse">
               <GraduationCap className="w-6 h-6 mr-2" />
               Get Started Today
             </Button>
-            <Button variant="glass" size="lg" className="px-8 py-6 text-lg hover-glow transition-ai">
-              Demo
+            <Button onClick={()=>window.location.assign("/login")} variant="glass" size="lg" className="px-8 py-6 text-lg hover-glow transition-ai">
+              Sign in
             </Button>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 pt-16 max-w-2xl mx-auto">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white ai-pulse">10K+</div>
-              <div className="text-white/80">Active Alumni</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white ai-pulse">500+</div>
-              <div className="text-white/80">Universities</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white ai-pulse">95%</div>
-              <div className="text-white/80">Satisfaction</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>;

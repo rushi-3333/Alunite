@@ -64,7 +64,7 @@ const AlumniDashboard = () => {
       {/* Header */}
       <header className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap gap-3 items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold bg-gradient-to-r from-teal to-accent bg-clip-text text-transparent">
                 Alumni Dashboard
@@ -73,7 +73,7 @@ const AlumniDashboard = () => {
                 Welcome back, {user?.user_metadata?.first_name || user?.email}
               </p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <NotificationBell />
               <Button onClick={handleSignOut} variant="outline" size="sm">
                 <LogOut className="w-4 h-4 mr-2" />
@@ -97,48 +97,6 @@ const AlumniDashboard = () => {
             </CardDescription>
           </CardHeader>
         </Card>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card className="bg-card/80 backdrop-blur-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Your Impact</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-green-500" />
-                <span className="text-2xl font-bold">Active</span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">Contributing to the community</p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-card/80 backdrop-blur-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Role</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-blue-500" />
-                <span className="text-2xl font-bold">Alumni</span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">Full platform access</p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-card/80 backdrop-blur-sm">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Status</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-2">
-                <Award className="w-5 h-5 text-amber-500" />
-                <span className="text-2xl font-bold">Verified</span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">Trusted member</p>
-            </CardContent>
-          </Card>
-        </div>
 
         {/* Main Features Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
