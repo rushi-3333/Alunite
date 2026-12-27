@@ -88,10 +88,11 @@ export default function AdminUserManagement() {
   };
 
   const handleRoleChange = async (userId: string, newRole: string) => {
+    if (newRole !== "student" && newRole !== "alumni" && newRole !== "faculty" && newRole !== "admin") return;
     try {
       const { error } = await supabase
         .from('user_roles')
-        .upsert([{ user_id: userId, role: newRole as any }]);
+        .upsert([{ user_id: userId, role: newRole }]);
       
       if (error) throw error;
       

@@ -1,5 +1,7 @@
 # Alunite
 
+**[Interactive sample](https://rushi-3333.github.io/Rushi-Protfolio/demos/alumni/)** · Search sample profiles by year, employer and skill, then shortlist matches. The directory demo has no sign-in. The full app uses Supabase and requires VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.
+
 A campus alumni platform that helps students find alumni and gives college staff tools to manage users and events.
 
 ## Explore the app
@@ -102,3 +104,4 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/c
 
 
 </details>
+

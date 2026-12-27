@@ -19,7 +19,7 @@ const mockAlumni = [
     location: "Seattle, WA",
     skills: ["React", "TypeScript", "Azure"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ const mockAlumni = [
     location: "Mountain View, CA",
     skills: ["Product Strategy", "Analytics", "AI/ML"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 3,
@@ -45,7 +45,7 @@ const mockAlumni = [
     location: "Redmond, WA",
     skills: ["Figma", "Design Systems", "User Research"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 4,
@@ -58,7 +58,7 @@ const mockAlumni = [
     location: "Los Gatos, CA",
     skills: ["Python", "Machine Learning", "SQL"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 5,
@@ -71,7 +71,7 @@ const mockAlumni = [
     location: "Seattle, WA",
     skills: ["AWS", "Docker", "Kubernetes"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 6,
@@ -84,7 +84,7 @@ const mockAlumni = [
     location: "Cupertino, CA",
     skills: ["Swift", "React", "iOS Development"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 7,
@@ -97,7 +97,7 @@ const mockAlumni = [
     location: "Menlo Park, CA",
     skills: ["Digital Marketing", "Growth", "Analytics"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 8,
@@ -110,7 +110,7 @@ const mockAlumni = [
     location: "New York, NY",
     skills: ["Financial Modeling", "Risk Analysis", "Excel"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 9,
@@ -123,7 +123,7 @@ const mockAlumni = [
     location: "Austin, TX",
     skills: ["Penetration Testing", "Security Architecture", "Python"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 10,
@@ -136,7 +136,7 @@ const mockAlumni = [
     location: "San Francisco, CA",
     skills: ["Solidity", "Web3", "Smart Contracts"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 11,
@@ -149,7 +149,7 @@ const mockAlumni = [
     location: "San Francisco, CA",
     skills: ["Deep Learning", "NLP", "PyTorch"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   },
   {
     id: 12,
@@ -162,7 +162,7 @@ const mockAlumni = [
     location: "San Francisco, CA",
     skills: ["Cloud Infrastructure", "Microservices", "API Design"],
     verified: true,
-    avatar: "/placeholder.svg"
+    avatar: "./placeholder.svg"
   }
 ]
 
@@ -174,35 +174,15 @@ const quickFilters = [
 
 const AlumniSearch = () => {
   const [searchQuery, setSearchQuery] = useState("")
-  const [results, setResults] = useState(mockAlumni)
-  const [isSearching, setIsSearching] = useState(false)
-
-  const handleSearch = async (query: string) => {
-    setSearchQuery(query)
-    setIsSearching(true)
-    
-    // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    if (query.trim()) {
-      const filtered = mockAlumni.filter(alumni =>
-        alumni.name.toLowerCase().includes(query.toLowerCase()) ||
-        alumni.company.toLowerCase().includes(query.toLowerCase()) ||
-        alumni.position.toLowerCase().includes(query.toLowerCase()) ||
-        alumni.location.toLowerCase().includes(query.toLowerCase()) ||
-        alumni.skills.some(skill => skill.toLowerCase().includes(query.toLowerCase()))
-      )
-      setResults(filtered)
-    } else {
-      setResults(mockAlumni)
-    }
-    
-    setIsSearching(false)
-  }
-
-  const handleQuickFilter = (filter: string) => {
-    handleSearch(filter)
-  }
+  const [saved, setSaved] = useState<number[]>([])
+  const handleSearch = setSearchQuery
+  const handleQuickFilter = setSearchQuery
+  const terms = searchQuery.toLowerCase().trim().split(/\s+/)
+  const results = mockAlumni.filter(person => {
+    const text = [person.name, person.company, person.position, person.batch,
+      person.location, ...person.skills].join(' ').toLowerCase()
+    return terms.every(term => text.includes(term))
+  })
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
@@ -213,8 +193,8 @@ const AlumniSearch = () => {
             Smart Alumni Discovery
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Find the perfect alumni connection by searching through our comprehensive network. 
-            Get instant results with AI-enhanced filtering and matching.
+            Explore sample profiles by employer, role, location, graduation year or skill. 
+            Shortlist people for this session.
           </p>
         </div>
 
@@ -227,14 +207,14 @@ const AlumniSearch = () => {
               placeholder="Search alumni by company, role, skills... (e.g., 'Microsoft', 'Product Manager', 'React')"
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
-              className="pl-12 pr-16 py-6 text-lg rounded-full border-2 border-border/50 focus:border-primary"
+              className="pl-12 pr-32 py-6 text-lg rounded-full border-2 border-border/50 focus:border-primary"
             />
-            <Button 
+            <Button onClick={() => handleSearch("")}
               size="sm" 
               className="absolute right-2 top-1/2 transform -translate-y-1/2 rounded-full px-6"
             >
               <Filter className="h-4 w-4 mr-2" />
-              Filter
+              Clear
             </Button>
           </div>
 
@@ -260,27 +240,16 @@ const AlumniSearch = () => {
             <div className="text-muted-foreground">Results Found</div>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-green-500 mb-2">10K+</div>
-            <div className="text-muted-foreground">Total Alumni</div>
+            <div className="text-4xl font-bold text-green-500 mb-2">{mockAlumni.length}</div>
+            <div className="text-muted-foreground">Sample Profiles</div>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-blue-500 mb-2">95%</div>
+            <div className="text-4xl font-bold text-blue-500 mb-2">{mockAlumni.filter(person => person.verified).length}</div>
             <div className="text-muted-foreground">Verified Profiles</div>
           </div>
         </div>
 
-        {/* Loading State */}
-        {isSearching && (
-          <div className="text-center py-12">
-            <div className="inline-flex items-center px-6 py-3 rounded-full bg-primary/10">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary mr-3"></div>
-              <span className="text-primary font-medium">Searching with AI...</span>
-            </div>
-          </div>
-        )}
-
         {/* Results Grid */}
-        {!isSearching && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
             {results.map((alumni) => (
               <Card key={alumni.id} className="p-6 hover:shadow-lg transition-shadow border-border/50">
@@ -340,17 +309,18 @@ const AlumniSearch = () => {
                     )}
                   </div>
 
-                  <Button className="w-full" size="sm">
-                    Connect
+                  <Button className="w-full" size="sm" aria-pressed={saved.includes(alumni.id)}
+                    onClick={() => setSaved(ids => ids.includes(alumni.id)
+                      ? ids.filter(id => id !== alumni.id) : [...ids, alumni.id])}>
+                    {saved.includes(alumni.id) ? "Remove from shortlist" : "Shortlist"}
                   </Button>
                 </div>
               </Card>
             ))}
           </div>
-        )}
 
         {/* No Results */}
-        {!isSearching && results.length === 0 && (
+        {results.length === 0 && (
           <div className="text-center py-12">
             <div className="text-muted-foreground mb-4">No alumni found matching your search criteria.</div>
             <Button variant="outline" onClick={() => handleSearch("")}>

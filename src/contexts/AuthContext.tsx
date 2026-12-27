@@ -8,7 +8,7 @@ interface AuthContextType {
   session: Session | null
   userRole: string | null
   loading: boolean
-  signUp: (email: string, password: string, userData: any) => Promise<void>
+  signUp: (email: string, password: string, userData: { firstName: string; lastName: string; role: string }) => Promise<void>
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
   refreshUserRole: () => Promise<void>
@@ -75,7 +75,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => subscription.unsubscribe()
   }, [])
 
-  const signUp = async (email: string, password: string, userData: any) => {
+  const signUp = async (email: string, password: string, userData: { firstName: string; lastName: string; role: string }) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,

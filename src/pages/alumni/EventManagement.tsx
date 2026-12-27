@@ -60,10 +60,10 @@ const EventManagement = () => {
 
       if (error) throw error
       setEvents(data || [])
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: 'Error',
-        description: error.message,
+        description: error instanceof Error ? error.message : "Could not update events. Please retry.",
         variant: 'destructive'
       })
     } finally {
@@ -134,10 +134,10 @@ const EventManagement = () => {
       })
       setEditingId(null)
       fetchEvents()
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: 'Error',
-        description: error.message,
+        description: error instanceof Error ? error.message : "Could not update events. Please retry.",
         variant: 'destructive'
       })
     }
@@ -174,10 +174,10 @@ const EventManagement = () => {
         description: 'Event deleted successfully'
       })
       fetchEvents()
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: 'Error',
-        description: error.message,
+        description: error instanceof Error ? error.message : "Could not update events. Please retry.",
         variant: 'destructive'
       })
     }
