@@ -1,5 +1,7 @@
 # Alunite
 
+[Open Alunite](https://alunite-five.vercel.app/) · Sign-in requires a private account. This installation keeps public registration closed.
+
 Search alumni, publish opportunities, and coordinate campus events. Students, alumni, faculty and administrators use the same React and TypeScript application. A same-origin Node function checks the HttpOnly session, applies access rules and queries MongoDB. The existing query interface keeps a compile-time SDK type for compatibility. It does not connect to Supabase.
 
 ## Local execution
@@ -20,4 +22,4 @@ Only on an empty QA database set SAMPLE_ONLY=1. Run `node --env-file=.env server
 
 ## Deployment checks
 
-Import the repository root as Vite on Vercel. Configure MONGO_URI separately per environment. Use npm ci, npm run build and dist. The server creates indexes for sessions, account identities and common queries. After setting variables, redeploy the selected commit. Check role dashboards, search, job editing and event permissions. Test again after restart. Email recovery, extended faculty tools and full profile workflows still need testing. No production MongoDB connection has been verified.
+Import the repository root as Vite on Vercel. Configure MONGO_URI separately per environment. Use npm ci, npm run build and dist. The server creates indexes for sessions, account identities and common queries. After setting variables, redeploy the selected commit. Check role dashboards, search, job editing and event permissions. Test again after restart. Email recovery, extended faculty tools and full profile workflows still need testing.
