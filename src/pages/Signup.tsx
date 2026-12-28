@@ -18,7 +18,7 @@ const Signup = () => {
     email: "",
     password: "",
     confirmPassword: "",
-    role: ""
+    role: "student"
   });
 
   const { signUp } = useAuth();
@@ -46,8 +46,8 @@ const Signup = () => {
         role: formData.role
       });
       navigate('/login');
-    } catch (error) {
-      console.error('Signup error:', error);
+    } catch {
+      // AuthContext displays the server message.
     } finally {
       setIsLoading(false);
     }
@@ -130,7 +130,7 @@ const Signup = () => {
               <div className="relative">
                 <Users className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
                 <Select value={formData.role} onValueChange={(value) => setFormData({ ...formData, role: value })}>
-                  <SelectTrigger className="pl-10">
+                  <SelectTrigger id="role" className="pl-10">
                     <SelectValue placeholder="Select your role" />
                   </SelectTrigger>
                   <SelectContent>
@@ -148,7 +148,7 @@ const Signup = () => {
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
+                  minLength={10} maxLength={128} autoComplete="new-password" placeholder="At least 10 characters"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   required
