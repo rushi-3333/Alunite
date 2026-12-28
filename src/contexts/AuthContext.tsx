@@ -48,8 +48,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 
   useEffect(() => {
-    // Get initial session
+    // A sign-in or sign-out can finish before the initial session request.
+    let acceptInitialSession = true
     supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!acceptInitialSession) return
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) {
@@ -62,6 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
+      acceptInitialSession = false
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) {
@@ -72,7 +75,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setLoading(false)
     })
 
-    return () => subscription.unsubscribe()
+    return () => {
+      acceptInitialSession = false
+      subscription.unsubscribe()
+    }
   }, [])
 
   const signUp = async (email: string, password: string, userData: { firstName: string; lastName: string; role: string }) => {
