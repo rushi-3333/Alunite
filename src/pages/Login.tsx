@@ -59,6 +59,7 @@ const Login = () => {
               <Input
                 id="email"
                 type="email"
+                autoComplete="username"
                 placeholder="Enter your email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -72,6 +73,7 @@ const Login = () => {
               <div className="relative">
                 <Input
                   id="password"
+                  autoComplete="current-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   value={formData.password}
@@ -84,6 +86,7 @@ const Login = () => {
                   variant="ghost"
                   size="sm"
                   className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -95,15 +98,13 @@ const Login = () => {
               </div>
             </div>
             
-            <div className="flex items-center justify-between text-sm">
-              <Link 
-                to="/forgot-password" 
-                className="text-primary hover:underline transition-colors"
-              >
-                Forgot password?
-              </Link>
-            </div>
-            
+            <details className="text-sm">
+              <summary className="cursor-pointer text-primary py-1">Forgot password?</summary>
+              <p className="mt-2 rounded-md bg-muted p-3 leading-relaxed">
+                Email recovery is unavailable. Check your saved passwords or contact your college administrator with your registered email. Never share your password.
+              </p>
+            </details>
+
             <Button 
               type="submit" 
               disabled={isLoading}
